@@ -1,0 +1,605 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPI Master Controller - Project Results</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #263244;
+    line-height: 1.7;
+}
+
+header {
+    background: #14243a;
+    color: white;
+    padding: 38px 8%;
+}
+
+header h1 { margin: 0; font-size: 29px; }
+header p { color: #d5dfec; margin: 7px 0; }
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 28px auto;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 24px;
+    border-radius: 9px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #17385e;
+    border-bottom: 2px solid #e5ebf2;
+    padding-bottom: 9px;
+    margin-top: 0;
+}
+
+h3 { color: #244c75; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    background: white;
+    padding: 18px 10px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat strong {
+    display: block;
+    color: #176b53;
+    font-size: 26px;
+}
+
+.stat span { font-size: 13px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #dce3eb;
+    padding: 11px;
+    text-align: left;
+}
+
+th { background: #eaf0f7; }
+
+tr:nth-child(even) { background: #f8fafc; }
+
+.pass {
+    color: #176b53;
+    font-weight: bold;
+}
+
+.result-box {
+    background: #edf7f1;
+    border-left: 4px solid #27865b;
+    padding: 14px;
+    margin: 16px 0;
+}
+
+.info-box {
+    background: #eef4fa;
+    border-left: 4px solid #477cae;
+    padding: 14px;
+    margin: 16px 0;
+}
+
+.stage {
+    border-left: 4px solid #477cae;
+    padding-left: 18px;
+    margin: 25px 0;
+}
+
+.screenshot {
+    margin: 25px 0 35px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+}
+
+.screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 15px auto;
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+
+.screenshot-links a,
+.report-links a {
+    display: inline-block;
+    margin: 6px 16px 6px 0;
+    color: #1764a0;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.screenshot-links a:hover,
+.report-links a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #14243a;
+    color: #d5dfec;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .container { width: 94%; }
+    .section { padding: 17px; }
+    header h1 { font-size: 23px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SPI Master Controller with FIFO Buffering</h1>
+    <p>Verilog HDL | Digital Design | Functional Verification</p>
+    <p>Project Results and Simulation Dashboard | 2026</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+    <div class="stat">
+        <strong>4 / 4</strong>
+        <span>Testbenches Passed</span>
+    </div>
+    <div class="stat">
+        <strong>4</strong>
+        <span>SPI Modes Verified</span>
+    </div>
+    <div class="stat">
+        <strong>8-bit</strong>
+        <span>Data Transfer</span>
+    </div>
+    <div class="stat">
+        <strong>16</strong>
+        <span>FIFO Entries</span>
+    </div>
+</div>
+
+<section class="section">
+<h2>1. About This Project</h2>
+
+<p><strong>What is this project?</strong></p>
+
+<p>
+This project is about designing an SPI Master Controller using
+Verilog HDL. SPI is a communication method that allows electronic
+devices to exchange data.
+</p>
+
+<p>
+For example, a processor can use SPI to communicate with a memory
+chip or another electronic device.
+</p>
+
+<p><strong>What does our project actually do?</strong></p>
+
+<p>
+Our design acts as the SPI Master. It sends data to an SPI Slave
+and receives data back. It also contains two small storage areas
+called FIFOs. One stores data waiting to be sent, and the other
+stores data that has been received.
+</p>
+
+<p><strong>What is the main motive?</strong></p>
+
+<p>
+The main motive is to design and verify a working SPI communication
+controller and check whether it transfers data correctly under
+different operating conditions.
+</p>
+
+<p><strong>Why was this project selected?</strong></p>
+
+<p>
+SPI is widely used in digital electronics. This project gives
+practical experience in writing hardware using Verilog, designing
+a controller, handling data using FIFO buffers and testing the
+design through simulation.
+</p>
+
+<p>
+It also helps us understand how a digital hardware design is
+verified before it is considered for real hardware implementation.
+</p>
+</section>
+
+<section class="section">
+<h2>2. How Does the Design Work?</h2>
+
+<h3>SPI Master</h3>
+<p>
+The Master controls the communication. It generates the serial
+clock and decides when data transmission starts and finishes.
+</p>
+
+<h3>SPI Slave</h3>
+<p>
+The Slave communicates with the Master. It receives the data
+sent by the Master and sends a response back.
+</p>
+
+<h3>TX FIFO</h3>
+<p>
+TX means Transmit. This FIFO temporarily stores data before
+the Master sends it.
+</p>
+
+<h3>RX FIFO</h3>
+<p>
+RX means Receive. This FIFO stores the data received from the
+Slave so it can be read later.
+</p>
+
+<h3>SPI Communication Signals</h3>
+<ul>
+<li><strong>MOSI:</strong> Data sent from Master to Slave.</li>
+<li><strong>MISO:</strong> Data sent from Slave to Master.</li>
+<li><strong>SCLK:</strong> Clock signal controlled by the Master.</li>
+<li><strong>CS:</strong> Chip Select signal used to select the Slave.</li>
+</ul>
+
+<h3>Main Design Specifications</h3>
+<table>
+<tr><th>Feature</th><th>Implementation</th></tr>
+<tr><td>Language</td><td>Verilog HDL</td></tr>
+<tr><td>SPI modes</td><td>Mode 0, 1, 2 and 3</td></tr>
+<tr><td>Data width</td><td>8 bits</td></tr>
+<tr><td>Clock divider</td><td>Configurable 16-bit divider</td></tr>
+<tr><td>TX FIFO</td><td>8-bit width, 16 entries</td></tr>
+<tr><td>RX FIFO</td><td>8-bit width, 16 entries</td></tr>
+<tr><td>Verification</td><td>Functional and stress simulation</td></tr>
+</table>
+</section>
+
+<section class="section">
+<h2>3. Verification Process — Actual Test Sequence</h2>
+
+<p>
+The project was verified in four stages. Each stage checks a
+different part of the design. The results below are arranged
+in the same order in which the testbenches were completed.
+</p>
+
+<div class="stage">
+<h3>Stage 1 — FIFO Functional Verification</h3>
+
+<p><strong>What was performed?</strong></p>
+<p>
+First, the basic FIFO operations were checked. Data was stored
+in the FIFO and then read back to check whether the correct
+data was returned in the correct order.
+</p>
+
+<p><strong>What did we check?</strong></p>
+<ul>
+<li>Writing data into the FIFO.</li>
+<li>Reading stored data.</li>
+<li>Correct First In, First Out ordering.</li>
+<li>Basic FIFO operation after reset.</li>
+</ul>
+
+<div class="result-box">
+<strong>Actual recorded result: FIFO FUNCTIONAL TEST PASSED.</strong>
+</div>
+<p>
+<strong>Meaning:</strong> The basic FIFO storage and reading
+operations worked correctly in simulation.
+</p>
+</div>
+
+<div class="stage">
+<h3>Stage 2 — FIFO Stress Verification</h3>
+
+<p><strong>What was performed?</strong></p>
+<p>
+After basic FIFO operation passed, the FIFO was tested under
+more difficult conditions to check how it behaves near its limits.
+</p>
+
+<p><strong>What did we check?</strong></p>
+<ul>
+<li>Reset operation.</li>
+<li>Underflow: trying to read when the FIFO is empty.</li>
+<li>Overflow: trying to write when the FIFO is full.</li>
+<li>FIFO capacity.</li>
+<li>Simultaneous read and write at full capacity.</li>
+<li>Correct data ordering.</li>
+<li>Read and write pointer wraparound.</li>
+<li>Reset while data is stored.</li>
+</ul>
+
+<div class="result-box">
+<strong>Actual recorded result: FIFO STRESS TEST PASSED.</strong>
+</div>
+<p>
+<strong>Meaning:</strong> The FIFO was checked not only during
+normal operation but also during boundary and stress conditions.
+</p>
+</div>
+
+<div class="stage">
+<h3>Stage 3 — SPI Master Independent Functional Verification</h3>
+
+<p><strong>What was performed?</strong></p>
+<p>
+After verifying the FIFO separately, the SPI Master Controller
+was tested with an independent SPI Slave testbench.
+The controller was checked in all four SPI modes.
+</p>
+
+<h3>Actual SPI Mode Results</h3>
+
+<table>
+<tr>
+<th>Mode</th><th>CPOL</th><th>CPHA</th>
+<th>Divider</th><th>Master Sends</th>
+<th>Slave Returns</th><th>Result</th>
+</tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>A5</td><td>3C</td><td class="pass">PASS</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>2</td><td>3C</td><td>C3</td><td class="pass">PASS</td></tr>
+<tr><td>2</td><td>1</td><td>0</td><td>4</td><td>96</td><td>69</td><td class="pass">PASS</td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>3</td><td>5A</td><td>A6</td><td class="pass">PASS</td></tr>
+</table>
+
+<p>
+<strong>Other checks:</strong> Initial reset, transfer completion,
+controller returning to idle, chip-select release and reading
+received data from the RX FIFO.
+</p>
+
+<div class="result-box">
+<strong>Actual recorded result: ALL INDEPENDENT SPI TESTS PASSED.</strong>
+</div>
+
+<p>
+The following original screenshots show the functional waveform
+and the signals observed during this stage.
+</p>
+
+<div class="screenshot">
+<h3>Output 1 — SPI Functional Waveform</h3>
+<p>
+This is the first functional waveform view. It shows the SPI
+controller signals during communication.
+</p>
+<img src="screenshots/1000220146.webp"
+alt="Original SPI functional waveform">
+<p>
+<strong>What to observe:</strong> Clock, chip select, MOSI, MISO,
+controller status and FIFO-related signals.
+</p>
+<div class="screenshot-links">
+<a href="screenshots/1000220146.webp" target="_blank">Open full-size screenshot</a>
+<a href="screenshots/1000220146.webp" download>Download original screenshot</a>
+</div>
+</div>
+
+<div class="screenshot">
+<h3>Output 2 — Verification of All Four SPI Modes</h3>
+<p>
+This waveform shows the functional test covering Mode 0, Mode 1,
+Mode 2 and Mode 3. The screenshot also shows an error count of zero.
+</p>
+<img src="screenshots/1000220175.webp"
+alt="Original waveform showing four SPI modes">
+<p>
+<strong>What to observe:</strong> Different mode settings and the
+corresponding received data values. Zero errors means no test
+mismatch was reported in this run.
+</p>
+<div class="screenshot-links">
+<a href="screenshots/1000220175.webp" target="_blank">Open full-size screenshot</a>
+<a href="screenshots/1000220175.webp" download>Download original screenshot</a>
+</div>
+</div>
+
+<div class="screenshot">
+<h3>Output 3 — SPI and RX FIFO Signal Verification</h3>
+<p>
+This screenshot gives a closer view of the SPI transfer and
+receive FIFO signals.
+</p>
+<img src="screenshots/1000220147.webp"
+alt="Original SPI and RX FIFO waveform">
+<p>
+<strong>What to observe:</strong> Received data values, FIFO write
+and read control signals, and the movement of data through the
+receive buffer.
+</p>
+<div class="screenshot-links">
+<a href="screenshots/1000220147.webp" target="_blank">Open full-size screenshot</a>
+<a href="screenshots/1000220147.webp" download>Download original screenshot</a>
+</div>
+</div>
+
+</div>
+
+<div class="stage">
+<h3>Stage 4 — SPI Master Stress Verification</h3>
+
+<p><strong>What was performed?</strong></p>
+<p>
+After the normal SPI tests passed, the controller was tested
+under additional operating conditions. This was done to check
+whether it could handle consecutive transfers and recover
+correctly from reset conditions.
+</p>
+
+<h3>Consecutive Transfer Results</h3>
+<table>
+<tr><th>Transfer</th><th>Master Sends</th><th>Slave Returns</th></tr>
+<tr><td>1</td><td>12</td><td>21</td></tr>
+<tr><td>2</td><td>34</td><td>43</td></tr>
+<tr><td>3</td><td>56</td><td>65</td></tr>
+</table>
+
+<h3>Additional Stress Checks</h3>
+<ul>
+<li>Initial reset.</li>
+<li>All four SPI modes with different clock dividers.</li>
+<li>Consecutive Mode 0 transfers.</li>
+<li>Reset during an active transfer.</li>
+<li>RX FIFO reset.</li>
+<li>Recovery and a new transfer after reset.</li>
+</ul>
+
+<p>
+<strong>Recovery transfer:</strong> Mode 2, divider 2.
+Master data B7; Slave response 7B.
+</p>
+
+<div class="result-box">
+<strong>Actual recorded result: ALL SPI STRESS TESTS PASSED.</strong>
+</div>
+
+<p>
+<strong>Meaning:</strong> The controller completed the stress
+checks and successfully performed another transfer after
+the reset and recovery test.
+</p>
+
+<div class="screenshot">
+<h3>Output 4 — SPI Stress Verification Waveform</h3>
+<p>
+This is the original GTKWave screenshot from the SPI stress
+test simulation.
+</p>
+<img src="screenshots/1000220194.webp"
+alt="Original SPI stress test waveform">
+<p>
+<strong>What to observe:</strong> Controller activity, clock,
+data signals, mode settings and FIFO-related signals during
+the stress test.
+</p>
+<div class="screenshot-links">
+<a href="screenshots/1000220194.webp" target="_blank">Open full-size screenshot</a>
+<a href="screenshots/1000220194.webp" download>Download original screenshot</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>4. Final Verification Summary</h2>
+
+<table>
+<tr><th>Testbench</th><th>Purpose</th><th>Result</th></tr>
+<tr>
+<td>sync_fifo_tb.v</td>
+<td>Basic FIFO operation</td>
+<td class="pass">PASS</td>
+</tr>
+<tr>
+<td>sync_fifo_stress_tb.v</td>
+<td>FIFO boundary and stress checks</td>
+<td class="pass">PASS</td>
+</tr>
+<tr>
+<td>spi_master_tb.v</td>
+<td>Independent SPI functional verification</td>
+<td class="pass">PASS</td>
+</tr>
+<tr>
+<td>spi_master_stress_tb.v</td>
+<td>SPI stress and recovery checks</td>
+<td class="pass">PASS</td>
+</tr>
+</table>
+
+<div class="result-box">
+<strong>Overall result:</strong> All four functional and stress
+testbenches passed in the simulation environment.
+</div>
+</section>
+
+<section class="section">
+<h2>5. Software and Tools Used</h2>
+<ul>
+<li><strong>Verilog HDL:</strong> Used to design the SPI controller and FIFO.</li>
+<li><strong>Icarus Verilog 12.0:</strong> Used to compile and run simulations.</li>
+<li><strong>GTKWave:</strong> Used to view and analyse waveforms.</li>
+<li><strong>Testbenches:</strong> Used to check the design under different conditions.</li>
+<li><strong>VCD files:</strong> Used to save simulation waveform data.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>6. Project Documentation</h2>
+<p>
+The detailed project documentation is available in the REPORTS folder.
+</p>
+<div class="report-links">
+<a href="../REPORTS/README.md" target="_blank">Open Project README</a>
+<a href="../REPORTS/SPI_Master_Technical_Report.md" target="_blank">Open Technical Report</a>
+</div>
+</section>
+
+<section class="section">
+<h2>7. Project Scope and Limitations</h2>
+<p>
+This project was designed and verified using Verilog simulation.
+The results demonstrate the functional behaviour checked by
+the testbenches.
+</p>
+<ul>
+<li>Functional simulation was completed.</li>
+<li>Simulation waveforms were inspected in GTKWave.</li>
+<li>FPGA board testing was not performed.</li>
+<li>Physical hardware validation was not performed.</li>
+<li>ASIC fabrication and post-layout timing closure were not performed.</li>
+</ul>
+<div class="info-box">
+<strong>Important:</strong> Passing simulation tests does not
+automatically prove operation on a physical FPGA or fabricated chip.
+</div>
+</section>
+
+</div>
+
+<footer>
+SPI Master Controller with FIFO Buffering
+<br>
+Verilog HDL | Functional Verification | Stress Testing
+<br>
+Local Project Results Dashboard
+</footer>
+
+</body>
+</html>
